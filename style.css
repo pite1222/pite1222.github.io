@@ -5,3 +5,81 @@ h2 {font-weight: bold;
 h1 {font-size: 20px;
     font-weight: bold;
 }
+
+/* YouTube table of contents */
+#youtube-toc {
+    margin-top: 30px;
+}
+
+#youtube-toc h2 {
+    font-size: 18px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 6px;
+}
+
+.toc-list {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: toc;
+}
+
+.toc-list > li {
+    counter-increment: toc;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.toc-list > li > a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 4px;
+    color: #333;
+    text-decoration: none;
+}
+
+.toc-list > li > a:hover {
+    background: #f7f7f7;
+    color: #c00;
+}
+
+.toc-list > li > a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-weight: bold;
+    color: #999;
+    min-width: 2em;
+    text-align: right;
+}
+
+.toc-thumb {
+    width: 96px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.toc-title {
+    flex: 1;
+    line-height: 1.5;
+}
+
+.toc-date {
+    color: #999;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.toc-more {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+@media (max-width: 480px) {
+    .toc-thumb {
+        width: 72px;
+        height: 40px;
+    }
+    .toc-date {
+        display: none;
+    }
+}
